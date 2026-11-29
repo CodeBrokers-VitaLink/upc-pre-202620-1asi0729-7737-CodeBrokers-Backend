@@ -14,7 +14,7 @@ public class JpaEmergencyAlertAdapter implements EmergencyAlertRepository {
   public CareAlert save(CareAlert alert) { return alerts.save(alert); }
 
   public List<CareAlert> forPatient(String id) {
-    return alerts.findAllByPatientId(id).stream().filter(CareAlert::isEmergency)
+    return alerts.findAllByPatientId(id).stream().filter(CareAlert::isAmbulanceRequest)
         .sorted(java.util.Comparator.comparing(CareAlert::getRaisedAt).reversed()).toList();
   }
 }

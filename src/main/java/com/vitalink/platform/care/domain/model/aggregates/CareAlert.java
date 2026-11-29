@@ -35,12 +35,14 @@ public class CareAlert {
     raisedAt = Instant.now();
   }
 
-  public static CareAlert simulatedEmergency(String id, Patient patient) {
+  public static CareAlert ambulanceRequest(String id, Patient patient) {
     BusinessException.require(
         patient.getLocation() != null && !patient.getLocation().isBlank(),
         400, "El paciente no tiene una dirección registrada.");
-    return new CareAlert(id, patient.getId(), "emergency", Severity.HIGH, null);
+    return new CareAlert(id, patient.getId(), "ambulanceRequest", Severity.HIGH, null);
   }
+
+  public boolean isAmbulanceRequest() { return "ambulanceRequest".equals(type); }
 
   public boolean isEmergency() { return "emergency".equals(type); }
 
