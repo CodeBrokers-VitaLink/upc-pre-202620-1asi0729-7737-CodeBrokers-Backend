@@ -35,6 +35,15 @@ public class CareAlert {
     raisedAt = Instant.now();
   }
 
+  public static CareAlert simulatedEmergency(String id, Patient patient) {
+    BusinessException.require(
+        patient.getLocation() != null && !patient.getLocation().isBlank(),
+        400, "El paciente no tiene una dirección registrada.");
+    return new CareAlert(id, patient.getId(), "emergency", Severity.HIGH, null);
+  }
+
+  public boolean isEmergency() { return "emergency".equals(type); }
+
   public AlertStatus transition(AlertStatus next, String note) {
     BusinessException.require(
         status != AlertStatus.ATTENDED
