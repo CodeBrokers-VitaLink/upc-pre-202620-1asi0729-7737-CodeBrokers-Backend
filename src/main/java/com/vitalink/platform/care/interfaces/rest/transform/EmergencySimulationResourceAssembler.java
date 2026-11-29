@@ -8,6 +8,6 @@ public final class EmergencySimulationResourceAssembler {
 
   public static EmergencySimulationResource toResource(EmergencySimulation value) {
     return new EmergencySimulationResource(
-        value.id(), value.patientId(), value.address(), value.raisedAt(), value.status().name(), true);
+        value.id(), value.patientId(), value.address(), value.raisedAt(), value.status().name(), true, "REGISTERED");
   }
 }
